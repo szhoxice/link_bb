@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Чат-новелла</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background: #101322;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: #f5f5f5;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+            touch-action: manipulation;
+        }
+        #game-root {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #phone {
+            background: #0f1321;
+            border-radius: 24px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+            max-width: 480px;
+            width: 90vw;
+            aspect-ratio: 9 / 16;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .chat-header {
+            background: #0596ff;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: #fff;
+            flex-shrink: 0;
+        }
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .chat-title {
+            font-weight: 600;
+            font-size: 17px;
+        }
+        .chat-status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #2bff64;
+            margin-left: auto;
+        }
+        .chat-body {
+            flex: 1;
+            background: #f3efe9;
+            position: relative;
+            padding: 10px 8px 72px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .chat-bg {
+            position: absolute;
+            inset: 0;
+            opacity: 0.18;
+            pointer-events: none;
+            background-image: radial-gradient(circle at 0 0, #d5d0c5 0, transparent 55%);
+            background-size: 180px 180px;
+        }
+        .messages {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .bubble {
+            max-width: 78%;
+            padding: 8px 11px;
+            border-radius: 16px;
+            font-size: 14px;
+            line-height: 1.3;
+            box-sizing: border-box;
+        }
+        .from-her {
+            align-self: flex-start;
+            background: #ffffff;
+            color: #222;
+            border-bottom-left-radius: 2px;
+        }
+        .from-you {
+            align-self: flex-end;
+            background: #32a4ff;
+            color: #fff;
+            border-bottom-right-radius: 2px;
+        }
+        .choices {
+            position: absolute;
+            bottom: 10px;
+            left: 8px;
+            right: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 2;
+        }
+        .choice-btn {
+            border-radius: 999px;
+            border: 1px solid #c6c2bb;
+            padding: 8px 14px;
+            font-size: 14px;
+            background: #ffffff;
+            color: #222;
+            text-align: center;
+            cursor: pointer;
+        }
+        .choice-btn.primary {
+            background: #ffffff;
+            border-width: 1.4px;
+        }
+        .choice-btn:active {
+            transform: translateY(1px);
+            filter: brightness(0.95);
+        }
+        .ending-image {
+            width: 72%;
+            border-radius: 16px;
+            align-self: center;
+            margin-top: 12px;
+            box-shadow: 0 10px 24px rgba(0,0,0,0.28);
+            overflow: hidden;
+        }
+        .ending-image img {
+            width: 100%;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div id="game-root">
+        <div id="phone">
+            <div class="chat-header">
+                <div class="avatar">
+                    <!-- Место для аватарки — можешь заменить src на свою картинку -->
+                    <img src="" alt="">
+                </div>
+                <div class="chat-title">Незнакомка из чата</div>
+                <div class="chat-status-dot"></div>
+            </div>
+            <div class="chat-body">
+                <div class="chat-bg"></div>
+                <div class="messages" id="messages"></div>
+                <div class="choices" id="choices"></div>
+            </div>
+        </div>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
+
